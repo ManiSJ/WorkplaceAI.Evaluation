@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -6,6 +6,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>393417fc-0035-4282-b9e5-099f4862e13e</UserSecretsId>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="WorkplaceAI.Evaluation.Tests\**" />
+    <Content Remove="WorkplaceAI.Evaluation.Tests\**" />
+    <EmbeddedResource Remove="WorkplaceAI.Evaluation.Tests\**" />
+    <None Remove="WorkplaceAI.Evaluation.Tests\**" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />

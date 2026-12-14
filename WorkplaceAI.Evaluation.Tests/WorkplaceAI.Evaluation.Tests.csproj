@@ -18,7 +18,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\WorkplaceAI.Evaluation.csproj" />
-    <ProjectReference Include="..\WorkplaceAI.Evaluation\WorkplaceAI.Evaluation.csproj" />
   </ItemGroup>
 
   <ItemGroup>

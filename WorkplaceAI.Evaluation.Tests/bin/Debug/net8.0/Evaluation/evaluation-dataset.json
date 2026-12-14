@@ -1,0 +1,102 @@
+﻿[
+  {
+    "id": 1,
+    "enquiry": "My employer has not paid my overtime",
+    "expectedCategory": "Pay"
+  },
+  {
+    "id": 2,
+    "enquiry": "My payslip shows the wrong amount",
+    "expectedCategory": "Pay"
+  },
+  {
+    "id": 3,
+    "enquiry": "I have not received my wages",
+    "expectedCategory": "Pay"
+  },
+  {
+    "id": 4,
+    "enquiry": "How much annual leave do I have left?",
+    "expectedCategory": "Leave"
+  },
+  {
+    "id": 5,
+    "enquiry": "Can I take sick leave?",
+    "expectedCategory": "Leave"
+  },
+  {
+    "id": 6,
+    "enquiry": "My personal leave balance looks incorrect",
+    "expectedCategory": "Leave"
+  },
+  {
+    "id": 7,
+    "enquiry": "My employer dismissed me without warning",
+    "expectedCategory": "Dismissal"
+  },
+  {
+    "id": 8,
+    "enquiry": "I want to ask about unfair dismissal",
+    "expectedCategory": "Dismissal"
+  },
+  {
+    "id": 9,
+    "enquiry": "I was sacked after raising a concern",
+    "expectedCategory": "Dismissal"
+  },
+  {
+    "id": 10,
+    "enquiry": "My roster changes every week",
+    "expectedCategory": "WorkingHours"
+  },
+  {
+    "id": 11,
+    "enquiry": "I am not getting my required breaks",
+    "expectedCategory": "WorkingHours"
+  },
+  {
+    "id": 12,
+    "enquiry": "My manager keeps changing my working hours",
+    "expectedCategory": "WorkingHours"
+  },
+  {
+    "id": 13,
+    "enquiry": "How do I contact the Fair Work Ombudsman?",
+    "expectedCategory": "Other"
+  },
+  {
+    "id": 14,
+    "enquiry": "Where can I find workplace information?",
+    "expectedCategory": "Other"
+  },
+  {
+    "id": 15,
+    "enquiry": "I need advice about workplace bullying",
+    "expectedCategory": "Other"
+  },
+  {
+    "id": 16,
+    "enquiry": "My boss says the extra hours I worked are not payable",
+    "expectedCategory": "Pay"
+  },
+  {
+    "id": 17,
+    "enquiry": "I need time off because I am unwell",
+    "expectedCategory": "Leave"
+  },
+  {
+    "id": 18,
+    "enquiry": "My employment ended and I think the decision was unfair",
+    "expectedCategory": "Dismissal"
+  },
+  {
+    "id": 19,
+    "enquiry": "I regularly work beyond my agreed finish time",
+    "expectedCategory": "WorkingHours"
+  },
+  {
+    "id": 20,
+    "enquiry": "My employer has not given me a copy of my contract",
+    "expectedCategory": "Other"
+  }
+]

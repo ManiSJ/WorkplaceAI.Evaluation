@@ -122,130 +122,126 @@ public sealed class EvaluationComparisonController : ControllerBase
     public async Task<IActionResult> GeminiCompare(
         CancellationToken cancellationToken)
     {
-        //if (_geminiClassifier is null)
-        //{
-        //    return StatusCode(503, new
-        //    {
-        //        error = "LLM is not configured."
-        //    });
-        //}
+        if (_geminiClassifier is null)
+        {
+            return StatusCode(503, new
+            {
+                error = "LLM is not configured."
+            });
+        }
 
-        //var datasetPath = Path.Combine(
-        //    AppContext.BaseDirectory,
-        //    "Evaluation",
-        //    "evaluation-dataset.json");
+        var datasetPath = Path.Combine(
+            AppContext.BaseDirectory,
+            "Evaluation",
+            "evaluation-dataset.json");
 
-        //if (!System.IO.File.Exists(datasetPath))
-        //{
-        //    return StatusCode(500, new
-        //    {
-        //        error = "Evaluation dataset was not found."
-        //    });
-        //}
+        if (!System.IO.File.Exists(datasetPath))
+        {
+            return StatusCode(500, new
+            {
+                error = "Evaluation dataset was not found."
+            });
+        }
 
-        //var json = await System.IO.File.ReadAllTextAsync(
-        //    datasetPath, cancellationToken);
+        var json = await System.IO.File.ReadAllTextAsync(
+            datasetPath, cancellationToken);
 
-        //var cases = JsonSerializer.Deserialize<EvaluationCase[]>(
-        //    json,
-        //    new JsonSerializerOptions
-        //    {
-        //        PropertyNameCaseInsensitive = true
-        //    });
+        var cases = JsonSerializer.Deserialize<EvaluationCase[]>(
+            json,
+            new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            });
 
-        //if (cases is null || cases.Length == 0)
-        //{
-        //    return StatusCode(500, new
-        //    {
-        //        error = "Evaluation dataset is empty or invalid."
-        //    });
-        //}
+        if (cases is null || cases.Length == 0)
+        {
+            return StatusCode(500, new
+            {
+                error = "Evaluation dataset is empty or invalid."
+            });
+        }
 
-        //var dashboardResults = new List<ClassifierComparisonResult>();
-        //var results = new System.Collections.Generic.List<object>();
+        var dashboardResults = new List<ClassifierComparisonResult>();
+        var results = new System.Collections.Generic.List<object>();
 
-        //int rulesCorrect = 0;
-        //int llmCorrect = 0;
+        int rulesCorrect = 0;
+        int llmCorrect = 0;
 
-        //foreach (var item in cases)
-        //{
-        //    cancellationToken.ThrowIfCancellationRequested();
+        foreach (var item in cases)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
 
-        //    var rulesPrediction = await _rulesClassifier.ClassifyAsync(
-        //        item.Enquiry, cancellationToken);
+            var rulesPrediction = await _rulesClassifier.ClassifyAsync(
+                item.Enquiry, cancellationToken);
 
-        //    var llmPrediction = await _geminiClassifier.ClassifyAsync(
-        //        item.Enquiry, cancellationToken);
+            var llmPrediction = await _geminiClassifier.ClassifyAsync(
+                item.Enquiry, cancellationToken);
 
-        //    await Task.Delay(
-        //           TimeSpan.FromSeconds(5),
-        //           cancellationToken);
+            await Task.Delay(
+                   TimeSpan.FromSeconds(5),
+                   cancellationToken);
 
-        //    bool rulesMatch = string.Equals(
-        //        item.ExpectedCategory,
-        //        rulesPrediction,
-        //        StringComparison.OrdinalIgnoreCase);
+            bool rulesMatch = string.Equals(
+                item.ExpectedCategory,
+                rulesPrediction,
+                StringComparison.OrdinalIgnoreCase);
 
-        //    bool llmMatch = string.Equals(
-        //        item.ExpectedCategory,
-        //        llmPrediction,
-        //        StringComparison.OrdinalIgnoreCase);
+            bool llmMatch = string.Equals(
+                item.ExpectedCategory,
+                llmPrediction,
+                StringComparison.OrdinalIgnoreCase);
 
-        //    if (rulesMatch) rulesCorrect++;
-        //    if (llmMatch) llmCorrect++;
+            if (rulesMatch) rulesCorrect++;
+            if (llmMatch) llmCorrect++;
 
-        //    results.Add(new
-        //    {
-        //        item.Id,
-        //        item.Enquiry,
-        //        expected = item.ExpectedCategory,
-        //        rulesPrediction,
-        //        rulesCorrect = rulesMatch,
-        //        llmPrediction,
-        //        llmCorrect = llmMatch
-        //    });
+            results.Add(new
+            {
+                item.Id,
+                item.Enquiry,
+                expected = item.ExpectedCategory,
+                rulesPrediction,
+                rulesCorrect = rulesMatch,
+                llmPrediction,
+                llmCorrect = llmMatch
+            });
 
-        //    dashboardResults.Add(new ClassifierComparisonResult
-        //    {
-        //        Id = item.Id,
-        //        Enquiry = item.Enquiry,
-        //        Expected = item.ExpectedCategory,
-        //        RulesPrediction = rulesPrediction,
-        //        RulesCorrect = rulesMatch,
-        //        LlmPrediction = llmPrediction,
-        //        LlmCorrect = llmMatch
-        //    });
-        //}
+            dashboardResults.Add(new ClassifierComparisonResult
+            {
+                Id = item.Id,
+                Enquiry = item.Enquiry,
+                Expected = item.ExpectedCategory,
+                RulesPrediction = rulesPrediction,
+                RulesCorrect = rulesMatch,
+                LlmPrediction = llmPrediction,
+                LlmCorrect = llmMatch
+            });
+        }
 
-        //var dashboardReport = new ClassifierComparisonReport
-        //{
-        //    TotalCases = cases.Length,
-        //    RulesCorrect = rulesCorrect,
-        //    LlmCorrect = llmCorrect,
-        //    RulesAccuracy = Math.Round(
-        //        (double)rulesCorrect / cases.Length, 4),
-        //    LlmAccuracy = Math.Round(
-        //        (double)llmCorrect / cases.Length, 4),
-        //    Results = dashboardResults
-        //};
-        //GenerateResultJson(dashboardReport);
-        //GenerateHtmlDashboard();
-
-        //return Ok(new
-        //{
-        //    totalCases = cases.Length,
-        //    rulesAccuracy = Math.Round(
-        //        (double)rulesCorrect / cases.Length, 4),
-        //    llmAccuracy = Math.Round(
-        //        (double)llmCorrect / cases.Length, 4),
-        //    rulesCorrect,
-        //    llmCorrect,
-        //    results
-        //});
-
+        var dashboardReport = new ClassifierComparisonReport
+        {
+            TotalCases = cases.Length,
+            RulesCorrect = rulesCorrect,
+            LlmCorrect = llmCorrect,
+            RulesAccuracy = Math.Round(
+                (double)rulesCorrect / cases.Length, 4),
+            LlmAccuracy = Math.Round(
+                (double)llmCorrect / cases.Length, 4),
+            Results = dashboardResults
+        };
+        GenerateResultJson(dashboardReport);
         GenerateHtmlDashboard();
 
-        return Ok();
+        return Ok(new
+        {
+            totalCases = cases.Length,
+            rulesAccuracy = Math.Round(
+                (double)rulesCorrect / cases.Length, 4),
+            llmAccuracy = Math.Round(
+                (double)llmCorrect / cases.Length, 4),
+            rulesCorrect,
+            llmCorrect,
+            results
+        });
     }
 
     private void GenerateResultJson(ClassifierComparisonReport report)

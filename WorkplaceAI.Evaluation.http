@@ -1,0 +1,6 @@
+@WorkplaceAI.Evaluation_HostAddress = http://localhost:5259
+
+GET {{WorkplaceAI.Evaluation_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

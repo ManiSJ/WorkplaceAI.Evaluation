@@ -3,6 +3,8 @@
 ################################################################################
 
 /.vs
+**/bin/
+**/obj/
 /WorkplaceAI.Evaluation/obj
 /WorkplaceAI.Evaluation/bin
 /WorkplaceAI.Evaluation.Tests/obj
